@@ -110,3 +110,20 @@ uint8_t get_board_type(void)
 {
 	return board_type;
 }
+
+/*
+ * BMC side (I2C2) slave address base, two consecutive addresses per module.
+ * HD12:  module id 0~7  (3 id pins) -> 0x60 + id * 2 = 0x60~0x6f, unchanged.
+ * RHS12: module id 0~15 (4 id pins) -> 0x60 + id * 2 = 0x60~0x7e, unchanged,
+ *        except module id 8: its base 0x70 is remapped to 0x20 (0x20/0x21).
+ * The host side (I2C0, 0x17) is not affected.
+ */
+uint8_t get_bmc_slave_base(void)
+{
+	uint8_t addr = BMC_SLAVE_BASE + get_module_id() * 2;
+
+	if (get_board_type() == RHS12 && addr == 0x70)
+		addr = RHS12_SLAVE_BASE;
+
+	return addr;
+}

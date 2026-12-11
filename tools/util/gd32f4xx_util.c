@@ -76,7 +76,12 @@ static struct {
 	{"HD12",	{HD12, RHS12, -1},			FILE_SIZE_80KB},
 };
 
-static const char *mcu_family_table[] = {"GD32F4"};
+/*
+ * Global MCU family ids (see main.c / tools/pack/common.c): 0=STM32L0,
+ * 1=GD32E50, 2=GD32F4. The check in check_firmware() indexes this table by
+ * the id read from the MCU, so it must cover all ids, not just GD32F4.
+ */
+static const char *mcu_family_table[] = {"STM32L0", "GD32E50", "GD32F4"};
 
 struct fwinfo {
 	uint8_t		md5[16];

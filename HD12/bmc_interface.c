@@ -15,7 +15,6 @@
 
 /* i2c slave operations */
 
-#define BMC_SLAVE_BASE	0x60
 #define BMC_SOC_INFO_BASE	0x7010000000ULL
 #define BMC_REG_MASK		(0xff)
 #define CHIP_MAP_SIZE		0x80
@@ -68,7 +67,7 @@ static inline void idx_inc(void)
 
 static void bmc_i2c_slave_match(void *priv, uint8_t addr,  int dir)
 {
-	ctx.soc = addr - BMC_SLAVE_BASE;
+	ctx.soc = addr - get_bmc_slave_base();
 	if (dir == I2C_SLAVE_WRITE)
 		ctx.set_idx = 1;
 }
@@ -150,6 +149,6 @@ static struct i2c_slave_op slave = {
 
 void bmc_init(struct i2c_slave_ctx *i2c)
 {
-	slave.addr = BMC_SLAVE_BASE + get_module_id() * 2;
+	slave.addr = get_bmc_slave_base();
 	i2c_slave_register(i2c, &slave);
 }
