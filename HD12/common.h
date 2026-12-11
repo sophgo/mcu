@@ -5,7 +5,7 @@
 #include <pin.h>
 #include <stdint.h>
 
-#define MCU_SW_VER      17
+#define MCU_SW_VER      21
 #define SOC_NUM         2
 
 #ifndef __maybe_unused
@@ -28,6 +28,10 @@
 #define I2C1_OA1                0x17
 #define I2C1_OA2                0x68
 #define I2C1_OA2_MASK           0x03
+
+/* BMC side (I2C2) slave address base, see get_bmc_slave_base() */
+#define BMC_SLAVE_BASE		0x60
+#define RHS12_SLAVE_BASE	0x20
 
 /*
 +-----------------------+ 0x08000000
@@ -138,6 +142,7 @@ void led_set_frequency(unsigned long freq);
 uint8_t get_firmware_version(void);
 void set_module_id(void);
 uint8_t get_module_id(void);
+uint8_t get_bmc_slave_base(void);
 void board_type_init(void);
 uint8_t get_board_type(void);
 

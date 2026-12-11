@@ -11,7 +11,6 @@
 static struct i2c_slave_ctx i2c2_slave_ctx;
 static struct i2c_slave_ctx i2c0_slave_ctx;
 
-#define I2C2_SLAVE_OA2_base	0x60
 #define I2C2_SLAVE_OA2M		3
 
 #define I2C0_OA1		0x17
@@ -23,7 +22,9 @@ static struct i2c_slave_ctx i2c0_slave_ctx;
 
 void slave_init(void)
 {
-	i2c_slave_init(&i2c2_slave_ctx, (void *)I2C2, I2C2_SLAVE_OA2_base + (get_module_id() * 2), I2C2_SLAVE_OA2_base + (get_module_id() * 2) + 1);
+	uint8_t bmc_base = get_bmc_slave_base();
+
+	i2c_slave_init(&i2c2_slave_ctx, (void *)I2C2, bmc_base, bmc_base + 1);
 	i2c_slave_init(&i2c0_slave_ctx, (void *)I2C0, I2C0_OA1, I2C0_OA2);
 	bmc_init(&i2c2_slave_ctx);
 	mcu_init(&i2c0_slave_ctx);
